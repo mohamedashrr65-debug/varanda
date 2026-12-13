@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VARANDA CAFE & RESTAURANT | المنيو الإلكتروني</title>
+  <!-- تحميل خط Cairo و Inter لدعم عربي أنيق وحديث -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fdf8f4',
+              100: '#f9ede2',
+              200: '#f2d7c0',
+              300: '#e9ba94',
+              400: '#de9562',
+              500: '#d3763e',
+              600: '#c46033',
+              700: '#a34c2b',
+              800: '#823f28',
+              900: '#6a3523',
+              950: '#391910',
+            },
+            olive: {
+              600: '#3f5e4d',
+              700: '#324b3d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* إخفاء شريط التمرير مع الحفاظ على التمرير الأفقي في التبويبات */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-[#faf7f4] text-stone-900 antialiased selection:bg-brand-200 selection:text-brand-950 min-h-screen flex flex-col">
+
+  <!-- شريط الأدوات العلوي للمشاركة والرابط الدائم -->
+  <div class="bg-stone-900 text-stone-100 border-b border-stone-800 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <span class="truncate text-stone-300">جاهز للمشاركة مع الزبائن أونلاين</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          id="copyLinkBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-500 active:scale-[0.99] text-white font-semibold px-3 py-1.5 rounded-xl transition shadow-sm cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span id="copyLinkText">نسخ رابط المعاينة</span>
+        </button>
+
+        <button
+          id="openGuideBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-stone-800 hover:bg-stone-700 text-stone-100 font-semibold px-3 py-1.5 rounded-xl border border-stone-700 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>كيف أجعل الرابط ثابتاً؟</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- رسالة تنبيه داخلية بديلة عن alert -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-stone-700 flex items-center justify-between gap-3 text-sm">
+    <span id="toastMessage" class="font-medium"></span>
+    <button id="closeToastBtn" type="button" class="text-stone-400 hover:text-white text-xs px-2 py-1 rounded-lg">إغلاق</button>
+  </div>
+
+  <!-- الهيدر الرئيسي للبراند -->
+  <header class="relative overflow-hidden bg-gradient-to-b from-[#2b1810] via-[#3c2116] to-[#faf7f4] text-white pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-brand-200/50">
+    <!-- زخرفة خلفية ناعمة -->
+    <div class="pointer-events-none absolute inset-0 opacity-15" style="background-image: radial-gradient(#e9ba94 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-1.5 rounded-full text-xs sm:text-sm text-brand-200 mb-4">
+        <span>CAFE &amp; RESTAURANT</span>
+        <span>•</span>
+        <span>المنيو الإلكتروني</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white drop-shadow-sm">
+        VARANDA
+      </h1>
+      <p class="mt-1 text-sm sm:text-lg font-semibold tracking-wider text-brand-300 uppercase">
+        VARANDA CAFE &amp; RESTAURANT
+      </p>
+      <p class="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-stone-200">
+        استمتع بتشكيلة واسعة من المشروبات الساخنة والباردة، العصائر الطازجة، الساندويتشات، البيتزا، والأطباق الشرقية والغربية.
+      </p>
+
+      <!-- تنويه ضريبة القيمة المضافة 14% -->
+      <div class="mt-5 inline-flex items-center gap-2 bg-amber-500/20 border border-amber-300/40 text-amber-100 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold shadow-sm">
+        <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>يضاف 14% ضريبة القيمة المضافة</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- منطقة البحث وتصفية الأقسام -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 -mt-6 relative z-20">
+    <div class="bg-white rounded-3xl shadow-md border border-stone-200/80 p-3 sm:p-5">
+      <!-- حقل البحث -->
+      <div class="relative">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="ابحث باسم الصنف أو المكونات (مثال: لاتيه، برجر، مشروم، مانجو، شيشة)..."
+          class="w-full bg-stone-50 focus:bg-white text-stone-900 placeholder-stone-400 border border-stone-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 rounded-2xl py-3 pr-11 pl-10 text-sm sm:text-base transition outline-none"
+        />
+        <svg class="w-5 h-5 text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+        <button
+          id="clearSearchBtn"
+          type="button"
+          title="مسح البحث"
+          class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 bg-stone-200/70 hover:bg-stone-200 rounded-full p-1 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- تبويبات الأقسام -->
+      <div id="categoryTabs" class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="أقسام المنيو">
+        <!-- يتم تعبئتها بواسطة JavaScript -->
+      </div>
+
+      <!-- عداد النتائج -->
+      <div class="mt-3 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-stone-500">
+        <span id="resultsCount">جاري تحميل الأصناف...</span>
+        <span class="text-stone-400">الأسعار بالجنيه المصري (ج.م) • يضاف 14% ضريبة القيمة المضافة</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- عرض المنيو -->
+  <main id="menuContainer" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex-1 space-y-10">
+    <!-- يتم تعبئة الأقسام والأصناف بواسطة JavaScript -->
+  </main>
+
+  <!-- حالة عدم وجود نتائج -->
+  <div id="emptyState" class="hidden max-w-xl mx-auto px-4 py-16 text-center">
+    <div class="bg-white rounded-3xl border border-stone-200 p-8 shadow-sm">
+      <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center mx-auto mb-3 font-bold text-xl">!</div>
+      <h3 class="text-lg font-bold text-stone-900">لا توجد أصناف مطابقة لبحثك</h3>
+      <p class="mt-1 text-sm text-stone-500">جرب البحث بكلمة أخرى أو اختر قسم «الكل» لعرض جميع الأصناف.</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-4 inline-flex items-center justify-center bg-brand-600 hover:bg-brand-700 text-white font-semibold px-5 py-2.5 rounded-2xl text-sm transition cursor-pointer"
+      >
+        إعادة ضبط البحث والتصفية
+      </button>
+    </div>
+  </div>
+
+  <!-- الفوتر -->
+  <footer class="bg-stone-900 text-stone-300 py-8 mt-12 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right text-xs sm:text-sm">
+      <div>
+        <p class="font-bold text-white text-base">VARANDA CAFE &amp; RESTAURANT</p>
+        <p class="text-stone-400 mt-0.5">المنيو الإلكتروني • يضاف 14% ضريبة القيمة المضافة</p>
+      </div>
+      <div class="text-stone-400">
+        جميع الأسعار بالجنيه المصري (ج.م)
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة دليل الحصول على رابط ثابت ومشاركته للزبائن -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 p-6 sm:p-7 text-right">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-stone-100">
+        <div>
+          <h2 id="guideTitle" class="text-xl font-extrabold text-stone-900">كيف تحصل على رابط ثابت للمنيو للزبائن؟</h2>
+          <p class="text-sm text-stone-500 mt-1">ارفع هذا الملف (<span class="font-mono text-stone-700">index.html</span>) مجاناً خلال دقائق لتحصل على رابط دائم و QR Code للطاولات.</p>
+        </div>
+        <button id="closeGuideBtn" type="button" class="text-stone-400 hover:text-stone-700 bg-stone-100 hover:bg-stone-200 p-2 rounded-xl transition cursor-pointer" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-4 text-sm text-stone-700 leading-relaxed">
+        <div class="bg-brand-50 border border-brand-200/80 rounded-2xl p-4">
+          <h3 class="font-bold text-brand-900">1. احفظ المنيو باسم <span class="font-mono">index.html</span></h3>
+          <p class="mt-1 text-stone-700">احفظ نسخة المنيو في مجلد خاص على جهازك وسمِّ الملف <span class="font-mono bg-white px-1.5 py-0.5 rounded border">index.html</span>. كلما أردت تعديل سعر أو صنف مستقبلاً، عدّل الملف وأعد رفعه بنفس الرابط الثابت.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="border border-stone-200 rounded-2xl p-4 bg-stone-50/60">
+            <div class="font-bold text-stone-900 mb-1">Netlify Drop</div>
+            <p class="text-xs text-stone-600">ادخل على موقع Netlify Drop واسحب مجلد الملف <span class="font-mono">index.html</span> ليمنحك رابطاً مباشراً فورياً ويمكنك تخصيص اسمه.</p>
+          </div>
+          <div class="border border-stone-200 rounded-2xl p-4 bg-stone-50/60">
+            <div class="font-bold text-stone-900 mb-1">Cloudflare Pages</div>
+            <p class="text-xs text-stone-600">استضافة مجانية فائقة السرعة وموثوقة عالمياً تمنحك رابطاً ثابتاً <span class="font-mono">.pages.dev</span> أو دومين خاص بك.</p>
+          </div>
+          <div class="border border-stone-200 rounded-2xl p-4 bg-stone-50/60">
+            <div class="font-bold text-stone-900 mb-1">GitHub Pages</div>
+            <p class="text-xs text-stone-600">ارفع ملف <span class="font-mono">index.html</span> إلى مستودع GitHub وفعّل GitHub Pages للحصول على رابط ثابت مجاني.</p>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+          <h3 class="font-bold text-emerald-950">2. عمل QR Code للطاولات وواتساب</h3>
+          <p class="mt-1 text-emerald-900/90">بعد الحصول على الرابط الثابت، ضع الرابط في أي مولد QR Code مجاني واطبعه على طاولات الكافيه والمطعم، أو أرسله مباشرة للزبائن عبر واتساب وإنستغرام.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+        <button
+          id="modalCopyBtn"
+          type="button"
+          class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-4 py-2.5 rounded-2xl text-sm transition cursor-pointer"
+        >
+          نسخ الرابط الحالي
+        </button>
+        <button
+          id="doneGuideBtn"
+          type="button"
+          class="bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold px-5 py-2.5 rounded-2xl text-sm transition cursor-pointer"
+        >
+          فهمت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * بيانات المنيو الكاملة المستخرجة من ملف VARANDA MENU copy.pdf (الصفحات 1 إلى 12)
+     * كل قسم يحتوي على: id, title, subtitle, note (اختياري), items: [{ name, price, desc }]
+     */
+    const MENU_DATA = [
+      {
+        id: 'hot-drinks',
+        title: 'المشروبات الساخنة',
+        subtitle: 'HOT DRINKS',
+        items: [
+          { name: 'شاي', price: '35', desc: '' },
+          { name: 'شاي أخضر', price: '40', desc: '' },
+          { name: 'شاي إيرل جراي', price: '45', desc: '' },
+          { name: 'براد شاي', price: '90', desc: '' },
+          { name: 'إسبرسو', price: '50', desc: '' },
+          { name: 'إسبرسو دبل', price: '65', desc: '' },
+          { name: 'كابتشينو', price: '75', desc: '' },
+          { name: 'فلات وايت', price: '75', desc: '' },
+          { name: 'لاتيه', price: '80', desc: '' },
+          { name: 'إسبانيش لاتيه', price: '95', desc: 'إسبرسو - لبن - فانيليا - كاراميل - حليب مكثف' },
+          { name: 'أمريكان', price: '80', desc: '' },
+          { name: 'موكا', price: '80', desc: '' },
+          { name: 'نسكافيه', price: '75', desc: '' },
+          { name: 'قهوة تركي', price: '42', desc: '' },
+          { name: 'قهوة تركي دبل', price: '55', desc: '' },
+          { name: 'قهوة فرنساوى دبل', price: '60', desc: '' },
+          { name: 'قهوة بندق', price: '65', desc: '' },
+          { name: 'هوت شوكلت', price: '75', desc: '' },
+          { name: 'هوت أوريو', price: '75', desc: '' },
+          { name: 'هوت شوكلت مرشميلو', price: '80', desc: '' },
+          { name: 'هير بل', price: '50', desc: 'قرفة - جنزبيل - ليمون - عسل' },
+          { name: 'ميكاتو', price: '65', desc: '' },
+          { name: 'ميكاتو كراميل', price: '70', desc: '' },
+          { name: 'دبل ميكاتو', price: '85', desc: '' },
+          { name: 'هوت أورانج', price: '75', desc: 'برتقال - جنزبيل - قرفه خشب - عسل' },
+          { name: 'هوت سيدر', price: '75', desc: '' },
+          { name: 'سحلب', price: '80', desc: '' },
+          { name: 'سحلب لوتس', price: '85', desc: '' },
+          { name: 'حمص الشام', price: '75', desc: '' },
+          { name: 'كورتادو', price: '85', desc: '' }
+        ]
+      },
+      {
+        id: 'fresh-juice',
+        title: 'العصائر الطازجة',
+        subtitle: 'JUICE',
+        items: [
+          { name: 'ليمون', price: '65', desc: '' },
+          { name: 'ليمون نعناع', price: '75', desc: '' },
+          { name: 'برتقال', price: '70', desc: '' },
+          { name: 'مانجو', price: '80', desc: '' },
+          { name: 'جوافة', price: '70', desc: '' },
+          { name: 'فراولة', price: '70', desc: '' },
+          { name: 'موز', price: '70', desc: '' },
+          { name: 'كيوي', price: '90', desc: '' },
+          { name: 'بطيخ', price: '80', desc: '' },
+          { name: 'كنتالوب', price: '75', desc: '' },
+          { name: 'رمان', price: '75', desc: '' },
+          { name: 'أناناس', price: '85', desc: '' },
+          { name: 'خوخ', price: '70', desc: '' },
+          { name: 'تين شوكي', price: '70', desc: '' },
+          { name: 'بلح', price: '75', desc: '' }
+        ]
+      },
+      {
+        id: 'smoothie',
+        title: 'اسموزي',
+        subtitle: 'SMOOTHIE',
+        items: [
+          { name: 'بلوبيري', price: '85', desc: '' },
+          { name: 'أناناس', price: '85', desc: '' },
+          { name: 'ميكس بيرى', price: '85', desc: '' },
+          { name: 'مانجو', price: '85', desc: '' },
+          { name: 'ليمون نعناع', price: '80', desc: '' },
+          { name: 'كيوي ليمون نعناع', price: '95', desc: '' },
+          { name: 'كاندي بير', price: '90', desc: 'ميكس بيري - باشنون - فراولة - كاندي' },
+          { name: 'فراندا', price: '90', desc: 'أناناس - بلو - كوكوينت - ليمون سك' }
+        ]
+      },
+      {
+        id: 'cocktail',
+        title: 'الكوكتيل',
+        subtitle: 'COCKTAIL',
+        items: [
+          { name: 'مانجو منت', price: '85', desc: 'مانجو - منت - فانيليا' },
+          { name: 'بلاست', price: '90', desc: 'تفاح - موز - مانجو - فانيليا - فراوله صوص' },
+          { name: 'جولدين كيوي', price: '100', desc: 'كيوي - موز - مانجو - فانيليا' },
+          { name: 'بارسلي هنت', price: '100', desc: 'برقوق - خوخ - موز - مانجو' },
+          { name: 'كانتلوب فانيليا', price: '90', desc: '' },
+          { name: 'افوكادو فسدق', price: '130', desc: '' },
+          { name: 'افوكادو فراندا', price: '140', desc: 'افوكادو - مانجو - فسدق - فانيليا - عسل' },
+          { name: 'يوجى بيرى', price: '95', desc: 'زيادي - توت - فانيليا' },
+          { name: 'كوكو فراندا', price: '90', desc: 'فراوله - فانيليا - كوكو نت - منت' },
+          { name: 'اسبيشيال افوكادو', price: '140', desc: 'افوكادو - مانجو - فسدق - فانيليا - عسل' },
+          { name: 'تروبيكال', price: '90', desc: 'خوخ - موز - فراوله - مانجو - جوافه - ايس كريم' },
+          { name: 'فراندا كلاسيك', price: '95', desc: 'باشئون - برتقال - خوخ - أناناس - مانجو - صوص كراميل' }
+        ]
+      },
+      {
+        id: 'milk-shake',
+        title: 'ميلك شيك',
+        subtitle: 'MILK SHAKE',
+        items: [
+          { name: 'فانيليا', price: '80', desc: '' },
+          { name: 'فراوله', price: '80', desc: '' },
+          { name: 'مانجو', price: '90', desc: '' },
+          { name: 'شوكلت', price: '85', desc: '' },
+          { name: 'اوريو', price: '90', desc: '' },
+          { name: 'إسنيكرز', price: '110', desc: '' },
+          { name: 'كيت كات', price: '110', desc: '' },
+          { name: 'مالتيزر', price: '110', desc: '' },
+          { name: 'باونتي', price: '115', desc: '' },
+          { name: 'توت', price: '80', desc: '' },
+          { name: 'موز توت', price: '85', desc: '' },
+          { name: 'مارشميلو فراوله', price: '85', desc: '' },
+          { name: 'فسدق', price: '120', desc: '' },
+          { name: 'لوتس', price: '110', desc: '' },
+          { name: 'ميجا', price: '110', desc: '' },
+          { name: 'ميكس بيرى تشيز كيك', price: '100', desc: '' },
+          { name: 'فراندا تشيك', price: '110', desc: '' }
+        ]
+      },
+      {
+        id: 'frappe',
+        title: 'فرابيه',
+        subtitle: 'FRAPPE',
+        items: [
+          { name: 'فانيليا', price: '85', desc: '' },
+          { name: 'كراميل', price: '90', desc: '' },
+          { name: 'بندق', price: '95', desc: '' },
+          { name: 'شوكلت', price: '85', desc: '' },
+          { name: 'كيت كات', price: '105', desc: '' },
+          { name: 'سنيكرز', price: '105', desc: '' },
+          { name: 'مالتيزر', price: '105', desc: '' },
+          { name: 'لوتس', price: '95', desc: '' },
+          { name: 'فراندا فرابيه', price: '100', desc: 'اسبرسو ايس كريم فانيليا كراميل صوص شوكلت ويب كريم، مكس مكسرات، مولتن كيك - ايس كريم فانيليا - صوص شوكلت - كراميل' }
+        ]
+      },
+      {
+        id: 'ice-coffee',
+        title: 'إيس كوفي',
+        subtitle: 'ICE COFFEE',
+        items: [
+          { name: 'إيس لاتيه', price: '90', desc: '' },
+          { name: 'إيس موكا', price: '90', desc: '' },
+          { name: 'إيس كراميل', price: '95', desc: '' },
+          { name: 'اسبانش لاتيه', price: '100', desc: 'إسبرسو - لبن - فانيليا كراميل - حليب مكثف' },
+          { name: 'إيس شوكلت', price: '85', desc: '' },
+          { name: 'ايس تي خوخ', price: '85', desc: '' },
+          { name: 'إيس تي ليمون', price: '85', desc: '' },
+          { name: 'إيس توت و ليمون', price: '90', desc: '' },
+          { name: 'إيس لاتيه فراندا', price: '105', desc: 'إسبرسو - لبن - سيرم نعناع' }
+        ]
+      },
+      {
+        id: 'healthy-cocktail',
+        title: 'كوكتيل صحي',
+        subtitle: 'COCKTAIL HEALTHY',
+        items: [
+          { name: 'سبايس باينابل', price: '85', desc: '' },
+          { name: 'موز برتقال', price: '85', desc: '' },
+          { name: 'جزر برتقال', price: '85', desc: '' },
+          { name: 'جرين هيلتي', price: '90', desc: 'كيوي - خيار - نعناع' },
+          { name: 'بنك هيلثي', price: '95', desc: 'فراوله - جنزبيل - ليمون سك - بذور شيا' },
+          { name: 'اورانج جرين لايت', price: '90', desc: 'برتقال - منت - قرفه - زنجبيل فريش - ليمون سك' }
+        ]
+      },
+      {
+        id: 'soda-soft-drinks',
+        title: 'صودا والمشروبات الغازية',
+        subtitle: 'SODA & SOFT DRINK',
+        items: [
+          { name: 'صن شاين', price: '75', desc: 'سفن - فليفر رمان - ليمون' },
+          { name: 'سكوتش منت', price: '75', desc: 'سفن - فليفر نعناع - ليمون سلايز - ليمون سك' },
+          { name: 'موهيتو ريدبيري', price: '85', desc: '' },
+          { name: 'ريدبول فراوله', price: '105', desc: '' },
+          { name: 'ريدبول موهيتو', price: '105', desc: '' },
+          { name: 'ريد بول ريد بيرى منت', price: '95', desc: '' },
+          { name: 'بلو فراندا', price: '100', desc: 'سفن - أناناس - بلو - ليمون سك' },
+          { name: 'موهيتو فراندا', price: '95', desc: 'كوكو - باشون - ريد بيرى - منت - ليمون سك - سفن' },
+          { name: 'موهيتو كلاسيك', price: '95', desc: 'فليفر موهيتو - ليمون سك - نعناع فريش - سفن' },
+          { name: 'موهيتو فراوله ريدبول', price: '105', desc: '' },
+          { name: 'لافا بنك', price: '95', desc: 'كريز - برتقال - ليمون سك - سفن - لافندر' },
+          { name: 'انيرجي باينابل', price: '105', desc: 'ريد بول أناناس - ليمون سك - كيوي - منت - بذور شيا' },
+          { name: 'مياه ص', price: '15', desc: 'مشروبات غازية ومياه' },
+          { name: 'كولا / بيبسي - سفن - ميراندا', price: '50', desc: 'مشروبات غازية' },
+          { name: 'فيروز', price: '50', desc: 'مشروبات غازية' },
+          { name: 'شويبس جولد', price: '50', desc: 'مشروبات غازية' },
+          { name: 'بيريل', price: '50', desc: 'مشروبات غازية' },
+          { name: 'ريدبول', price: '95', desc: 'مشروبات طاقة' },
+          { name: 'ماونتن ديو', price: '50', desc: 'مشروبات غازية' }
+        ]
+      },
+      {
+        id: 'soup-salad-appetizers',
+        title: 'الشوربة والسلطات والمقبلات',
+        subtitle: 'SOUP, SALAD & APPETIZERS',
+        items: [
+          // الشوربة
+          { name: 'شوربه كريمه بالفراخ والمشروم', price: '85', desc: 'شوربة' },
+          { name: 'شوربه كريمه مشروم', price: '80', desc: 'شوربة' },
+          { name: 'شوربه لسان عصفور', price: '45', desc: 'شوربة' },
+          { name: 'شوربه عدس', price: '60', desc: 'شوربة' },
+          { name: 'شوربه سي فود', price: '135', desc: 'شوربة' },
+          { name: 'شوربة البصل الفرنسيه', price: '80', desc: 'شوربة' },
+          // السلطات
+          { name: 'سيزار سلاط', price: '85', desc: 'سلطات' },
+          { name: 'سيزار سلاط فراخ', price: '120', desc: 'سلطات' },
+          { name: 'سيزار سلاط جمبرى', price: '185', desc: 'سلطات' },
+          { name: 'جريك سلاط', price: '85', desc: 'سلطات' },
+          { name: 'سلطه بلدى', price: '45', desc: 'سلطات' },
+          { name: 'كول سلو', price: '65', desc: 'سلطات' },
+          { name: 'تونه سلاط', price: '110', desc: 'سلطات' },
+          { name: 'فتوش سلاط', price: '75', desc: 'سلطات' },
+          { name: 'فراندا سلاط', price: '85', desc: 'سلطات' },
+          { name: 'بروسكتا', price: '125', desc: 'جرجير - مشروم فريش - طماطم شيري - بارميزان' },
+          // المقبلات
+          { name: 'فرنش فریز', price: '50', desc: 'مقبلات' },
+          { name: 'فرنش فریز شیدر', price: '80', desc: 'مقبلات' },
+          { name: 'فرنش فریز موتزاريللا', price: '75', desc: 'مقبلات' },
+          { name: 'سمبوسك جبنه', price: '90', desc: 'مقبلات' },
+          { name: 'سمبوسك لحم', price: '110', desc: 'مقبلات' },
+          { name: 'فرايد موتزاريللا', price: '95', desc: 'مقبلات' },
+          { name: 'اسبرنج رول', price: '120', desc: 'مقبلات' },
+          { name: 'تشكين استربس', price: '145', desc: 'مقبلات' },
+          { name: 'كساديا', price: '135', desc: 'مقبلات' },
+          { name: 'ناتشوز تشكن', price: '160', desc: 'مقبلات' }
+        ]
+      },
+      {
+        id: 'pasta-oriental',
+        title: 'المكرونة والأطباق الشرقية',
+        subtitle: 'PASTA & ORIENTAL DISHES',
+        items: [
+          // المكرونة
+          { name: 'باستا الفريدو', price: '130', desc: 'پنا - وايت صوص - مشروم - فراخ' },
+          { name: 'باستا نجرسكو', price: '150', desc: 'پنا - وايت صوص - مشروم - فراخ - موتزاريلا' },
+          { name: 'باستا استربس', price: '160', desc: 'پنا - وايت صوص - مشروم - استربس' },
+          { name: 'باستا سي فود', price: '210', desc: 'سي فود - پنا - صوص من اختيارك ريد - وايت' },
+          { name: 'باستا بولونيز', price: '145', desc: 'اسباجتي - لحم مفروم - ريحان - صوص طماطم' },
+          { name: 'باستا هوت دوج سلامی', price: '160', desc: 'هوت دوج - پنا - ريد صوص - باربيكو - موتزاريلا' },
+          { name: 'باستا فراندا', price: '170', desc: 'پنا - بسطرمه - صوص فراندا الخاص مع الجبنه الكريمه' },
+          // الأطباق الشرقية
+          { name: 'طاسه مكرونه بالسجق', price: '145', desc: 'مكرونه - فلفل الوان - سجق - موتزاريللا' },
+          { name: 'طاسه مكرونه بالكبده', price: '145', desc: 'مكرونه - صوص طماطم - فلفل الوان - كبده' },
+          { name: 'طاسه مكرونه بالفراخ', price: '145', desc: 'مكرونه - صوص أبيض - فلفل الوان - فراخ' },
+          { name: 'طاسه هوت دوج', price: '160', desc: 'مكرونه - صوص طماطم - فلفل الوان - هوت دوج' },
+          { name: 'طاسه كبده اسكندراني', price: '150', desc: 'كبده اسكندراني - ثوم - فلفل حار او رومي' },
+          { name: 'طاسه سجق اسكندراني', price: '150', desc: 'سجق اسكندراني - بصل طماطم - فلفل الوان' }
+        ]
+      },
+      {
+        id: 'sandwiches-burgers',
+        title: 'الساندويتشات والبرجر',
+        subtitle: 'SANDWICHES & BURGERS',
+        items: [
+          { name: 'كبده', price: '115', desc: '' },
+          { name: 'سجق', price: '125', desc: '' },
+          { name: 'جمبري مقلی', price: '150', desc: 'خص - كوكتيل صوص - جمبري مقلی' },
+          { name: 'تشكين بانيه', price: '130', desc: 'خص - طماطم - دجاج مقلی - شیدر تشيز' },
+          { name: 'كرانشي جبنه', price: '140', desc: '' },
+          { name: 'زنجر', price: '140', desc: '' },
+          { name: 'فاهيتا دجاج', price: '145', desc: 'دجاج - فلفل - بصل - زيتون - باربكيو صوص' },
+          { name: 'تشكن اند سلامی', price: '160', desc: 'دجاج جريل - سلامي - صوص الكريمه' },
+          { name: 'ستيك اند تشيز', price: '170', desc: 'بيف - فلفل - بصل - زيتون - موتزاريللا' },
+          { name: 'شيش طاووق', price: '140', desc: 'بصل - فلفل - دجاج مشوى - باربكيو - طماطم' },
+          { name: 'تشكن باريكيو', price: '140', desc: 'تشكن جريل - باربيكيو صوص - خص - طماطم' },
+          { name: 'هوت دوج مكسيكان', price: '145', desc: 'هوت دوج - فلفل - بصل - زيتون' },
+          { name: 'حواوشي فراندا', price: '120', desc: '' },
+          { name: 'كلاسيك برجر', price: '145', desc: 'خص - طماطم - كوكتيل صوص' },
+          { name: 'برجر سوبريم', price: '170', desc: 'خص - طماطم - تركى مدخن - سلامی - شیدر تشيز - كوكتيل صوص' },
+          { name: 'دبل برجر تشيز', price: '190', desc: 'خص - طماطم - شيدر تشيز - كوكتيل صوص' },
+          { name: 'دبل برجر تشيز سوبريم', price: '205', desc: 'خص - طماطم - تركى مدخن - سلامی - شیدر تشيز - كوكتيل صوص' }
+        ]
+      },
+      {
+        id: 'pizza-calzone',
+        title: 'البيتزا والكالزوني',
+        subtitle: 'PIZZA & CALZONE',
+        items: [
+          // البيتزا
+          { name: 'مارجريتا', price: '130', desc: 'صوص طماطم - موتزريلا' },
+          { name: 'فراخ باربيكيو', price: '155', desc: 'صوص باربيكيو - فراخ - فلفل الوان - موتزريلا' },
+          { name: 'سجق', price: '160', desc: 'سجق - فلفل الوان - موتزريلا' },
+          { name: 'سلامي', price: '160', desc: 'سلامي - صوص بيتزا - موتزريلا' },
+          { name: 'بسطرمه', price: '180', desc: 'بسطرمه - صوص بيتزا - موتزريلا' },
+          { name: 'هوت دوج', price: '160', desc: 'صوص طماطم - فلفل الوان - هوت دوج - زيتون - موتزريلا' },
+          { name: 'سوبريم', price: '175', desc: 'لحمه مفروم - تركى مدخن - زيتون' },
+          { name: 'خضار', price: '135', desc: 'صوص - موتزاريللا - فلفل الوان - زيتون' },
+          { name: 'سي فود', price: '245', desc: 'صوص طماطم - جمبرى - كليمارى - سمك - فلفل الوان' },
+          { name: 'بيتزا فراندا', price: '175', desc: 'صوص الجبنه الخاص - دجاج + بسطرمه - زيتون - موتزاريللا' },
+          // الكالزوني
+          { name: 'كالزوني فراخ', price: '140', desc: 'كالزوني' },
+          { name: 'كالزوني سجق', price: '150', desc: 'كالزوني' },
+          { name: 'كالزوني استربس', price: '145', desc: 'كالزوني' },
+          { name: 'كالزوني هوت دوج', price: '140', desc: 'كالزوني' },
+          { name: 'كالزوني بسطرمه', price: '160', desc: 'كالزوني' },
+          { name: 'كالزوني جمبري', price: '195', desc: 'كالزوني' }
+        ]
+      },
+      {
+        id: 'main-dishes',
+        title: 'الأطباق الرئيسية',
+        subtitle: 'MAIN DISHES',
+        note: 'تقدم من اختيارك: أرز - مكرونه وايت أو ريد - خضار سوتيه - بطاطس بوريه - بطاطس فرايز',
+        items: [
+          { name: 'مكس جريل', price: '370', desc: 'شيش طاووق - گفته - سجق' },
+          { name: 'بيف فيليه', price: '360', desc: 'اختيار ما بين صوص دمجلاس مشروم - صوص فلفل' },
+          { name: 'بيف ستراجنوف', price: '350', desc: 'بيف - فلفل الوان - بصل - زيتون - مشروم - براون صوص' },
+          { name: 'فاهيتا لحم او فراخ', price: '290-245', desc: 'فلفل الوان - زيتون - مشروم - موتزاريللا' },
+          { name: 'تشكن كوردن بلو', price: '270', desc: 'دجاج محشو بالشيدر - زيتون - سلامی' },
+          { name: 'تشكن امريكان', price: '290', desc: 'تركي مدخن - سموك بيف - سلامي - فراخ - زيتون اسود' },
+          { name: 'تشكن كارى', price: '250', desc: 'دجاج قطع مطهو بصوص الكارى الهندي' },
+          { name: 'تشكن هانماسترد', price: '245', desc: 'قطع دجاج المقرمشه مضاف له صوص الهاني ماسترد' },
+          { name: 'تشكن بارمزان', price: '280', desc: 'صدور دجاج - صوص بارمزان - ريحان - موتزاريللا' },
+          { name: 'تشكن ليمون', price: '280', desc: 'صدور دجاج - صوص ابيض ليمون' },
+          { name: 'بيكاتا فراخ', price: '265', desc: 'صدور دجاج - صوص ديمجلاس - مشروم' },
+          { name: 'ايطالينو تشكين', price: '310', desc: 'صدور الدجاج المشوى - فلفل الوان - زيتون' },
+          { name: 'تشكين باريكيو', price: '320', desc: 'صدور الدجاج المشوى - فلفل الوان - صوص الباربيكيو' },
+          { name: 'تشكين كانتري', price: '320', desc: 'قطع الدجاج الكرسبي على طريقه الخاص - البيف المدخن' },
+          { name: 'تشكين زينجر', price: '305', desc: 'قطع الدجاج الكرسبي - المغطاه بصوص الكريمه - فلفل الوان - شيدر' },
+          { name: 'طاجن شرقي', price: '360', desc: 'باميه باللحمه - بطاطس باللحمه - لحمه بالبصل - تورلي' }
+        ]
+      },
+      {
+        id: 'desserts-shisha',
+        title: 'الحلويات والشيشة',
+        subtitle: 'DESSERTS & SHISHA',
+        items: [
+          // الحلويات
+          { name: 'سينامون رول صوص', price: '100', desc: 'حلويات' },
+          { name: 'تشيز كيك', price: '80', desc: 'توت - فراوله - شوكلت - كراميل - لوتس' },
+          { name: 'مولتن كيك', price: '85', desc: 'حلويات' },
+          { name: 'وافل', price: '90', desc: 'عسل قرفه - نوتيلا - فراوله - موز - اوريو - لوتس' },
+          { name: 'اوريو مادنس', price: '90', desc: 'حلويات' },
+          { name: 'تشيز مادنس', price: '90', desc: 'حلويات' },
+          { name: 'فروت سلاط', price: '105', desc: 'حلويات' },
+          { name: 'طاجن', price: '85', desc: 'نوتيلا - اوريو - لوتس' },
+          { name: 'بان كيك', price: '90', desc: 'عسل و قرفه - شوكلت نوتيلا - عسل فواكه' },
+          { name: 'تشيز كيك اسبيشيال', price: '105', desc: 'حليب مكثف - قرفه' },
+          { name: 'فراندا اسبيشيال كيك', price: '90', desc: 'كيك فانيليا - ويب كريم - حليب مكثف - قرفه - فاكهه الموسم' },
+          { name: 'ام على', price: '90', desc: 'حلويات' },
+          { name: 'ميني كيك', price: '100', desc: 'حلويات' },
+          // الشيشة
+          { name: 'شیشه معسل', price: '35', desc: 'شيشة' },
+          { name: 'شیشه فاخر', price: '120', desc: 'شيشة' },
+          { name: 'شیشه مکس', price: '125', desc: 'شيشة' },
+          { name: 'شیشه مکس فراندا', price: '130', desc: 'شيشة' },
+          { name: 'لي طبي', price: '20', desc: 'إضافات شيشة' },
+          { name: 'لى زجاج', price: '25', desc: 'إضافات شيشة' }
+        ]
+      }
+    ];
+
+    // حالة التطبيق
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    // عناصر DOM
+    const categoryTabsEl = document.getElementById('categoryTabs');
+    const menuContainerEl = document.getElementById('menuContainer');
+    const emptyStateEl = document.getElementById('emptyState');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtnEl = document.getElementById('clearSearchBtn');
+    const resultsCountEl = document.getElementById('resultsCount');
+    const resetFiltersBtnEl = document.getElementById('resetFiltersBtn');
+
+    // عناصر الإشعارات والنافذة
+    const toastBannerEl = document.getElementById('toastBanner');
+    const toastMessageEl = document.getElementById('toastMessage');
+    const closeToastBtnEl = document.getElementById('closeToastBtn');
+    const copyLinkBtnEl = document.getElementById('copyLinkBtn');
+    const modalCopyBtnEl = document.getElementById('modalCopyBtn');
+    const openGuideBtnEl = document.getElementById('openGuideBtn');
+    const closeGuideBtnEl = document.getElementById('closeGuideBtn');
+    const doneGuideBtnEl = document.getElementById('doneGuideBtn');
+    const guideModalEl = document.getElementById('guideModal');
+
+    let toastTimeout = null;
+
+    /**
+     * إظهار رسالة تنبيه للمستخدم بدون استخدام alert()
+     */
+    function showToast(message) {
+      toastMessageEl.textContent = message;
+      toastBannerEl.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBannerEl.classList.add('hidden');
+      }, 3500);
+    }
+
+    /**
+     * نسخ الرابط الحالي إلى الحافظة
+     */
+    function copyCurrentLink() {
+      const linkToCopy = window.location.href && window.location.href !== 'about:blank'
+        ? window.location.href
+        : 'VARANDA-MENU';
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(linkToCopy).then(() => {
+            showToast('تم نسخ رابط المعاينة إلى الحافظة');
+          }).catch(() => {
+            fallbackCopy(linkToCopy);
+          });
+        } else {
+          fallbackCopy(linkToCopy);
+        }
+      } catch (err) {
+        fallbackCopy(linkToCopy);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('تم نسخ رابط المعاينة إلى الحافظة');
+      } catch (e) {
+        showToast('تعذر النسخ تلقائياً، يمكنك نسخ الرابط من شريط العنوان');
+      }
+    }
+
+    /**
+     * بناء تبويبات الأقسام
+     */
+    function renderCategoryTabs() {
+      const tabs = [
+        { id: 'all', title: 'الكل' },
+        ...MENU_DATA.map((cat) => ({ id: cat.id, title: cat.title }))
+      ];
+
+      categoryTabsEl.innerHTML = tabs
+        .map((tab) => {
+          const isActive = activeCategory === tab.id;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-category="${tab.id}"
+              class="shrink-0 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                isActive
+                  ? 'bg-brand-600 text-white shadow-sm'
+                  : 'bg-stone-100 hover:bg-stone-200/80 text-stone-700'
+              }"
+            >
+              ${tab.title}
+            </button>
+          `;
+        })
+        .join('');
+
+      categoryTabsEl.querySelectorAll('button[data-category]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-category');
+          renderCategoryTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    /**
+     * تطبيع النص العربي لتسهيل البحث الدقيق
+     */
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    /**
+     * رسم الأقسام والأصناف بناءً على التصفية والبحث
+     */
+    function renderMenu() {
+      const normQuery = normalizeText(searchQuery);
+      let totalItemsCount = 0;
+      const sectionsHtml = [];
+
+      MENU_DATA.forEach((category) => {
+        if (activeCategory !== 'all' && category.id !== activeCategory) {
+          return;
+        }
+
+        const filteredItems = category.items.filter((item) => {
+          if (!normQuery) return true;
+          const hay = normalizeText(`${item.name} ${item.desc} ${category.title} ${category.subtitle}`);
+          return hay.includes(normQuery);
+        });
+
+        if (filteredItems.length === 0) return;
+        totalItemsCount += filteredItems.length;
+
+        const itemsCardsHtml = filteredItems
+          .map((item) => {
+            const hasDesc = item.desc && item.desc.trim().length > 0;
+            return `
+              <article class="bg-white rounded-2xl border border-stone-200/90 hover:border-brand-300 p-4 shadow-2xs hover:shadow-md transition flex items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-bold text-stone-900 text-sm sm:text-base leading-snug">
+                    ${item.name}
+                  </h3>
+                  ${
+                    hasDesc
+                      ? `<p class="mt-1 text-xs sm:text-[13px] text-stone-500 leading-relaxed">${item.desc}</p>`
+                      : ''
+                  }
+                </div>
+                <div class="shrink-0 bg-brand-50 text-brand-800 border border-brand-200/80 rounded-xl px-3 py-1.5 text-center">
+                  <span class="font-extrabold text-sm sm:text-base block leading-none">${item.price}</span>
+                  <span class="text-[11px] font-semibold text-brand-700 mt-0.5 block">ج.م</span>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        sectionsHtml.push(`
+          <section id="section-${category.id}" class="scroll-mt-28">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4 pb-2 border-b border-stone-200">
+              <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 rounded-full bg-brand-600 inline-block"></span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900">${category.title}</h2>
+                <span class="text-xs font-bold tracking-wider uppercase text-brand-700 bg-brand-100/80 px-2.5 py-0.5 rounded-full">
+                  ${category.subtitle}
+                </span>
+              </div>
+              <span class="text-xs font-semibold text-stone-400">${filteredItems.length} صنف</span>
+            </div>
+
+            ${
+              category.note
+                ? `<div class="mb-4 bg-amber-50 border border-amber-200/90 text-amber-950 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-medium">
+                     ${category.note}
+                   </div>`
+                : ''
+            }
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              ${itemsCardsHtml}
+            </div>
+          </section>
+        `);
+      });
+
+      if (totalItemsCount === 0) {
+        menuContainerEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        resultsCountEl.textContent = 'عدد الأصناف المعروضة: 0';
+      } else {
+        emptyStateEl.classList.add('hidden');
+        menuContainerEl.innerHTML = sectionsHtml.join('');
+        resultsCountEl.textContent = `عدد الأصناف المعروضة: ${totalItemsCount}`;
+      }
+    }
+
+    // مستمعات الأحداث للبحث
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtnEl.classList.toggle('hidden', searchQuery.trim().length === 0);
+      renderMenu();
+    });
+
+    clearSearchBtnEl.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtnEl.classList.add('hidden');
+      searchInputEl.focus();
+      renderMenu();
+    });
+
+    resetFiltersBtnEl.addEventListener('click', () => {
+      activeCategory = 'all';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtnEl.classList.add('hidden');
+      renderCategoryTabs();
+      renderMenu();
+    });
+
+    // مستمعات نسخ الرابط والنافذة
+    copyLinkBtnEl.addEventListener('click', copyCurrentLink);
+    modalCopyBtnEl.addEventListener('click', copyCurrentLink);
+    closeToastBtnEl.addEventListener('click', () => toastBannerEl.classList.add('hidden'));
+
+    function openModal() {
+      guideModalEl.classList.remove('hidden');
+      guideModalEl.classList.add('flex');
+    }
+
+    function closeModal() {
+      guideModalEl.classList.add('hidden');
+      guideModalEl.classList.remove('flex');
+    }
+
+    openGuideBtnEl.addEventListener('click', openModal);
+    closeGuideBtnEl.addEventListener('click', closeModal);
+    doneGuideBtnEl.addEventListener('click', closeModal);
+    guideModalEl.addEventListener('click', (e) => {
+      if (e.target === guideModalEl) closeModal();
+    });
+
+    // التشغيل الأولي
+    renderCategoryTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
